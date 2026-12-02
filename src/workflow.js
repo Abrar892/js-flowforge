@@ -131,7 +131,11 @@ function validateWorkflow(def) {
     }
     state.set(id, 2);
   };
-  if (starts.length === 1) visit(starts[0]);
+  // Visit from every node, not just the start: a pure cycle has no start
+  // node at all, and it still has to be reported as a cycle.
+  for (const id of ids) {
+    if (!state.get(id)) visit(id);
+  }
 
   // Reachability from the start node.
   if (starts.length === 1 && errors.length === 0) {
