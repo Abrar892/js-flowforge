@@ -1,0 +1,25 @@
+{
+  "name": "flowforge",
+  "version": "0.1.0",
+  "description": "FlowForge — a tiny workflow automation engine: trigger-action DAGs, HTTP/webhook/interval triggers, run history, zero dependencies",
+  "license": "MIT",
+  "main": "src/index.js",
+  "bin": {
+    "flowforge": "./src/cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/cli.js serve",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "workflow",
+    "automation",
+    "dag",
+    "webhook",
+    "zero-dependency",
+    "nodejs"
+  ]
+}
