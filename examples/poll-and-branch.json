@@ -1,0 +1,43 @@
+{
+    "name": "poll-and-branch",
+    "nodes": [
+        {
+            "headers": {
+                "User-Agent": "flowforge-example"
+            },
+            "id": "fetch",
+            "method": "GET",
+            "next": "count",
+            "timeoutMs": 5000,
+            "type": "http",
+            "url": "https://api.github.com/repos/Abrar892/js-flowforge"
+        },
+        {
+            "expr": "$.fetch.body.stargazers_count",
+            "id": "count",
+            "next": "check",
+            "type": "transform"
+        },
+        {
+            "else": "none",
+            "id": "check",
+            "if": "$.count > 0",
+            "then": "starred",
+            "type": "branch"
+        },
+        {
+            "id": "starred",
+            "message": "js-flowforge has {{$.count}} stars",
+            "type": "log"
+        },
+        {
+            "id": "none",
+            "message": "js-flowforge has no stars yet",
+            "type": "log"
+        }
+    ],
+    "trigger": {
+        "everyMs": 60000,
+        "type": "interval"
+    }
+}

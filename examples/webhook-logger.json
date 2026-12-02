@@ -1,0 +1,19 @@
+{
+    "name": "webhook-logger",
+    "nodes": [
+        {
+            "expr": "$.trigger",
+            "id": "pick",
+            "next": "announce",
+            "type": "transform"
+        },
+        {
+            "id": "announce",
+            "message": "webhook received: {{$.pick}}",
+            "type": "log"
+        }
+    ],
+    "trigger": {
+        "type": "webhook"
+    }
+}
